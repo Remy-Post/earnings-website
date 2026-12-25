@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://report.remypost.me
+      url: https://report.academic.remypost.me
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -54,10 +54,10 @@ jobs:
       - name: Check the site serves this build
         run: |
           asset=$(grep -o 'assets/index-[^"]*\.js' dist/index.html | head -1)
-          if curl -fsS --max-time 15 https://report.remypost.me/ | grep -q "$asset"; then
-            echo "https://report.remypost.me/ serves $asset"
+          if curl -fsS --max-time 15 https://report.academic.remypost.me/ | grep -q "$asset"; then
+            echo "https://report.academic.remypost.me/ serves $asset"
           else
-            echo "::warning::https://report.remypost.me/ is not serving $asset yet (DNS or certificate pending?)"
+            echo "::warning::https://report.academic.remypost.me/ is not serving $asset yet (DNS or certificate pending?)"
           fi
 
       - name: Remove the key
