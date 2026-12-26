@@ -22,7 +22,7 @@ report.academic.remypost.me {
 	}
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
-	@pages not path /assets/*
+	@pages not path /assets/* /_a/*
 	header @pages Cache-Control "no-cache"
 
 	@report_api {
@@ -30,6 +30,19 @@ report.academic.remypost.me {
 		path /api/v1/report
 	}
 	route {
+		# Visitor statistics (analytics.postscripts.digital): the script and the visits it sends. No cookies.
+		handle /_a/* {
+			request_body {
+				max_size 8KB
+			}
+			reverse_proxy unix//srv/sites/analytics/run/collect/collect.sock {
+				header_up X-Real-IP {remote_host}
+				header_up -X-Forwarded-For
+				header_up -X-Forwarded-Host
+				header_up -Forwarded
+				header_up -Cookie
+			}
+		}
 		handle @report_api {
 			reverse_proxy earnings-relay:8765 {
 				header_up -Cookie
